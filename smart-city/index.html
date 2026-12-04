@@ -1,49 +1,87 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=vs-yellow-20261204"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=vs-yellow-20261204"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=vs-yellow-20261204"><link rel="shortcut icon" href="/favicon.ico?v=vs-yellow-20261204"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=vs-yellow-20261204"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#091421"><meta name="description" content="Interactive Dortmund air quality data explorer with six real-data visualizations and CAMS forecasts.">
-<title>Dortmund Air Intelligence — Live Environmental Analytics</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzxMGtC+w4y4qSoBGEIuD/ve/4=" crossorigin="">
-<link rel="stylesheet" href="./style.css?v=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Live air quality in Dortmund: modelled CAMS pollutant levels, 7-day trends, WHO guideline comparison and a 72-hour outlook.">
+<title>Dortmund Air — Live Air Quality</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="./style.css?v=3">
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script defer src="./app.js?v=1"></script>
+<script defer src="./app.js?v=2"></script>
 </head><body>
-<div class="layout">
-<aside class="sidebar">
-<div class="logo"><span class="logo-mark">◈</span><span>DORTMUND<span class="logo-sub">AIR INTELLIGENCE</span></span></div>
-<div class="menu-title">WORKSPACE / 01</div>
-<a class="navitem selected" href="#overview"><span>◉</span>Overview</a>
-<a class="navitem" href="#analytics"><span>▥</span>Pollution analytics</a>
-<a class="navitem" href="#forecast"><span>⌁</span>Forecast outlook</a>
-<a class="navitem" href="#location"><span>⌖</span>Map & location</a>
-<div class="side-bottom"><div class="source-indicator"><span class="pulse"></span> LIVE API CONNECTION</div><p>Modeled atmospheric data by Copernicus CAMS via Open-Meteo.</p><a href="https://github.com/vikas56655/dortmund-smart-city-predictor" target="_blank" rel="noopener">↗ GitHub repository</a><a href="https://vikas56655.github.io/">↖ Back to portfolio</a></div>
-</aside>
-<main class="main" id="overview">
-<header class="topline"><div class="breadcrumbs">ENVIRONMENTAL INTELLIGENCE <span>/</span> DORTMUND</div><div class="topactions"><span class="date" id="updated">Fetching latest data…</span><button id="refresh" type="button">↻ Refresh</button></div></header>
-<section class="hero"><div><div class="eyebrow"><span class="live-dot"></span> CITY ENVIRONMENTAL MONITOR</div><h1>The air around<br><em>Dortmund.</em></h1><p>Explore environmental patterns with live modeled estimates, weather context, and a transparent air-quality forecast.</p></div><div class="hero-metric"><span>DATA COVERAGE</span><strong>51.51°N</strong><span>7.47°E · GERMANY</span><div class="hero-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
-<div class="notice" role="note"><span>ⓘ</span><span><strong>Data transparency:</strong> pollution values are <strong>Copernicus CAMS modeled estimates and provider forecasts</strong>, not measurements from UBA/LANUK stations. Forecast graphs do not represent the project's separately trained XGBoost model.</span></div>
-<section class="metrics">
-<div class="metric"><div class="metric-label">PM2.5 <span>FINE PARTICLES</span></div><div><b id="m-pm25">—</b><small>µg/m³</small></div><div class="metric-footer">Latest modeled estimate</div></div>
-<div class="metric"><div class="metric-label">PM10 <span>PARTICULATES</span></div><div><b id="m-pm10">—</b><small>µg/m³</small></div><div class="metric-footer">Latest modeled estimate</div></div>
-<div class="metric"><div class="metric-label">NO₂ <span>NITROGEN DIOXIDE</span></div><div><b id="m-no2">—</b><small>µg/m³</small></div><div class="metric-footer">Latest modeled estimate</div></div>
-<div class="metric highlighted"><div class="metric-label">EUROPEAN AQI <span>MODELED</span></div><div><b id="m-aqi">—</b><small>index</small></div><div class="metric-footer" id="aqi-caption">Waiting for data</div></div>
+
+<header class="nav"><div class="nav__inner">
+  <a class="brand" href="#overview"><span class="brand__dot" aria-hidden="true"></span>Dortmund Air</a>
+  <nav class="nav__links" aria-label="Sections"><a href="#overview">Now</a><a href="#trends">Trends</a><a href="#outlook">Outlook</a><a href="#location">Map</a></nav>
+  <a class="nav__back" href="https://vikas56655.github.io/">Portfolio</a>
+</div></header>
+
+<main>
+<section class="hero" id="overview">
+  <p class="eyebrow">Dortmund, Germany · Modelled live data</p>
+  <h1>Air quality,<br><span class="soft">right now.</span></h1>
+
+  <div class="aqi card">
+    <div class="aqi__main">
+      <span class="label">European AQI</span>
+      <div class="aqi__value"><b id="aqi">—</b><span class="pill" id="aqi-band"><i id="aqi-dot"></i><span id="aqi-text">Loading</span></span></div>
+      <div class="scale" aria-hidden="true">
+        <div class="scale__bar"><span style="--c:#50F0E6"></span><span style="--c:#50CCAA"></span><span style="--c:#F0E641"></span><span style="--c:#FF5050"></span><span style="--c:#960032"></span><span style="--c:#7D2181"></span><i class="scale__marker" id="aqi-marker"></i></div>
+        <div class="scale__labels"><span>Good</span><span>Fair</span><span>Moderate</span><span>Poor</span><span>Very poor</span><span>Extreme</span></div>
+      </div>
+    </div>
+    <div class="aqi__meta">
+      <span class="label">Updated</span>
+      <p id="updated">Fetching latest data…</p>
+      <button id="refresh" type="button" class="btn">Refresh</button>
+    </div>
+  </div>
 </section>
-<section class="section-head" id="analytics"><div><div class="eyebrow">01 / ANALYSIS</div><h2>Pollution intelligence</h2></div><div class="select-wrap"><label for="pollutant">Explore pollutant</label><select id="pollutant"><option value="pm2_5">PM2.5</option><option value="pm10">PM10</option><option value="nitrogen_dioxide">NO₂</option><option value="ozone">O₃</option></select></div></section>
-<div class="dashgrid">
-<article class="panel span-8"><div class="panel-head"><div><div class="panel-kicker">TIME SERIES / 7 DAYS</div><h3>Concentration timeline</h3><p>Historical modeled hourly values · µg/m³</p></div><span class="label green">RECENT HISTORY</span></div><div class="chart"><canvas id="history-chart" aria-label="Hourly pollution history graph" role="img"></canvas></div></article>
-<article class="panel span-4"><div class="panel-head"><div><div class="panel-kicker">CURRENT SNAPSHOT</div><h3>Pollutant mix</h3><p>Four modeled concentrations</p></div></div><div class="chart chart-donut"><canvas id="mix-chart" aria-label="Relative concentration of four pollutants" role="img"></canvas></div><div class="muted-note">Relative concentrations are not source contributions or a health-risk index.</div></article>
-<article class="panel span-6"><div class="panel-head"><div><div class="panel-kicker">TEMPORAL PATTERNS</div><h3>Hour-by-day heatmap</h3><p>Modeled PM2.5 · local Dortmund time</p></div></div><div id="heatmap" class="heatmap"><div class="loading">Loading hourly observations…</div></div><div class="heat-legend"><span>LOW</span><div class="legend-gradient"></div><span>HIGH</span></div></article>
-<article class="panel span-6"><div class="panel-head"><div><div class="panel-kicker">DAILY AGGREGATION</div><h3>Daily average</h3><p>Selected pollutant · µg/m³</p></div></div><div class="chart"><canvas id="daily-chart" aria-label="Daily average pollutant bar chart" role="img"></canvas></div></article>
-<article class="panel span-6"><div class="panel-head"><div><div class="panel-kicker">WEATHER CONTEXT</div><h3>Weather relationship</h3><p>Hourly temperature versus PM2.5 · retrospective context</p></div></div><div class="chart"><canvas id="weather-chart" aria-label="Air pollution and temperature scatter plot" role="img"></canvas></div><div class="muted-note">Correlation is not causation. Weather values are modeled forecast/reanalysis products.</div></article>
-<article class="panel span-6" id="forecast"><div class="panel-head"><div><div class="panel-kicker">UPCOMING / 72 HOURS</div><h3>CAMS forecast trajectory</h3><p>Provider outlook, not our XGBoost prediction</p></div><span class="label purple">CAMS MODEL</span></div><div class="chart"><canvas id="forecast-chart" aria-label="Upcoming modeled pollution forecast chart" role="img"></canvas></div></article>
-<article class="panel span-12 location-panel" id="location"><div class="panel-head"><div><div class="panel-kicker">GEOSPATIAL CONTEXT</div><h3>Dortmund grid location</h3><p>Approximate coordinates used to query a modeled grid cell · not a physical station</p></div><span class="label">51.5136° N · 7.4653° E</span></div><div id="map"></div></article>
-</div>
-<div class="endnote" id="status" role="status" aria-live="polite">Connecting to environmental data providers…</div>
-<footer><span>© 2026 Vikas Singh · Dortmund Air Intelligence</span><span>Data: <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo / CAMS</a> · <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Weather API</a></span></footer>
+
+<section class="tiles" aria-label="Current pollutant levels">
+  <button class="tile is-active" type="button" data-key="pm2_5"><span class="tile__name">PM2.5</span><span class="tile__sub">Fine particles</span><span class="tile__value"><b id="v-pm2_5">—</b> µg/m³</span><span class="tile__trend" id="t-pm2_5"></span><span class="tile__spark"><canvas id="s-pm2_5" aria-hidden="true"></canvas></span></button>
+  <button class="tile" type="button" data-key="pm10"><span class="tile__name">PM10</span><span class="tile__sub">Coarse particles</span><span class="tile__value"><b id="v-pm10">—</b> µg/m³</span><span class="tile__trend" id="t-pm10"></span><span class="tile__spark"><canvas id="s-pm10" aria-hidden="true"></canvas></span></button>
+  <button class="tile" type="button" data-key="nitrogen_dioxide"><span class="tile__name">NO₂</span><span class="tile__sub">Nitrogen dioxide</span><span class="tile__value"><b id="v-nitrogen_dioxide">—</b> µg/m³</span><span class="tile__trend" id="t-nitrogen_dioxide"></span><span class="tile__spark"><canvas id="s-nitrogen_dioxide" aria-hidden="true"></canvas></span></button>
+  <button class="tile" type="button" data-key="ozone"><span class="tile__name">O₃</span><span class="tile__sub">Ozone</span><span class="tile__value"><b id="v-ozone">—</b> µg/m³</span><span class="tile__trend" id="t-ozone"></span><span class="tile__spark"><canvas id="s-ozone" aria-hidden="true"></canvas></span></button>
+</section>
+<p class="note">Values are Copernicus CAMS <strong>modelled estimates</strong> via Open-Meteo, not measurements from monitoring stations. The outlook is the provider's forecast, not this project's XGBoost model.</p>
+
+<section class="section" id="trends">
+  <div class="section__head">
+    <h2>Trends</h2>
+    <div class="segmented" role="tablist" aria-label="Pollutant">
+      <button type="button" role="tab" data-key="pm2_5" class="is-active">PM2.5</button><button type="button" role="tab" data-key="pm10">PM10</button><button type="button" role="tab" data-key="nitrogen_dioxide">NO₂</button><button type="button" role="tab" data-key="ozone">O₃</button>
+    </div>
+  </div>
+  <div class="grid">
+    <article class="card span-8"><header><h3>Past 7 days</h3><p>Hourly concentration · µg/m³</p></header><div class="chart"><canvas id="history-chart" role="img" aria-label="Hourly concentration over the past seven days"></canvas></div></article>
+    <article class="card span-4"><header><h3>Against WHO guidelines</h3><p>Current level as a share of the 2021 guideline</p></header><div class="who" id="who"></div><p class="fine">Indicative only: guidelines are 24-hour means (8-hour for O₃); these are single hourly values.</p></article>
+    <article class="card span-6"><header><h3>Daily average</h3><p>Selected pollutant · µg/m³</p></header><div class="chart"><canvas id="daily-chart" role="img" aria-label="Daily average concentration"></canvas></div></article>
+    <article class="card span-6"><header><h3>Hour by day</h3><p>PM2.5 · Dortmund local time</p></header><div id="heatmap" class="heatmap"><p class="loading">Loading…</p></div><div class="legend"><span>Lower</span><i class="legend__ramp"></i><span>Higher</span></div></article>
+  </div>
+</section>
+
+<section class="section" id="outlook">
+  <div class="section__head"><h2>Outlook</h2></div>
+  <div class="grid">
+    <article class="card span-8"><header><h3>Next 72 hours</h3><p>Last 24 hours, then CAMS forecast (dashed) · µg/m³</p></header><div class="chart"><canvas id="forecast-chart" role="img" aria-label="Recent values and 72-hour forecast"></canvas></div></article>
+    <article class="card span-4"><header><h3>Temperature and PM2.5</h3><p>Hourly pairs, past 7 days</p></header><div class="chart"><canvas id="weather-chart" role="img" aria-label="Temperature versus PM2.5 scatter plot"></canvas></div><p class="fine">Correlation is not causation.</p></article>
+  </div>
+</section>
+
+<section class="section" id="location">
+  <div class="section__head"><h2>Location</h2><span class="coords">51.5136° N · 7.4653° E</span></div>
+  <div class="card card--flush"><div id="map"></div></div>
+  <p class="fine">The point is the model grid location queried for Dortmund, not a physical monitoring station.</p>
+</section>
+
+<p class="status" id="status" role="status" aria-live="polite">Connecting to data providers…</p>
 </main>
-</div>
+
+<footer class="foot"><div class="foot__inner">
+  <span>© 2026 Vikas Singh</span>
+  <span>Data: <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo / Copernicus CAMS</a> · <a href="https://github.com/vikas56655/dortmund-smart-city-predictor" target="_blank" rel="noopener">Source on GitHub</a></span>
+</div></footer>
 </body></html>
