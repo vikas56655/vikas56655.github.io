@@ -221,3 +221,88 @@ a:hover { color: #287991; }
 
 /* Consistent yellow marker highlight for the main portfolio section headings. */
 .yellow-heading-highlight{background:#fff34f;color:#111;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* ===== Redesign — 2026-12-04 =====================================
+   White masthead, name as brand, yellow active-page marker, one accent
+   pair (marker yellow + navy), left-aligned shorter text lines, and a
+   portfolio-style homepage. Restore the previous look with the git tag
+   "before-redesign-2026-12". */
+:root{--accent:#ffe066;--navy:#1c2b4a;--line:#e6e8eb;--soft:#f6f7f8;--link:#1c2b4a}
+
+/* Masthead */
+.masthead{background:#fff;border-bottom:1px solid var(--line)}
+.masthead__brand{font-size:1.15rem;letter-spacing:-.01em;color:#111}
+.masthead__tagline{color:#6b737b;font-weight:500}
+.masthead__nav a{color:#5d6670}
+.masthead__nav a::after{background:var(--accent);height:3px}
+.masthead__nav a.active,.masthead__nav a[aria-current="page"]{color:#111;font-weight:600}
+.masthead__nav a.active::after,.masthead__nav a[aria-current="page"]::after{transform:scaleX(1)}
+.masthead__brand:hover,.masthead__nav a:hover{color:var(--navy)}
+
+/* Text: left aligned, comfortable line length */
+p{text-align:left}
+.content p{max-width:68ch}
+
+/* One accent: navy links, marker-yellow highlight */
+a,.projects-page a,.content .project a,.publications-page .publication-actions a{color:var(--navy)}
+a:hover,.projects-page a:hover,.content .project a:hover{color:var(--navy);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:3px}
+.sidebar .author-links li a:hover,.sidebar li a:hover{color:var(--navy)}
+.publications-page .publication-entry__body h3 a:hover{color:var(--navy)!important}
+.section-page-dot,.projects-page__dot{color:var(--navy)}
+.yellow-heading-highlight,.publications-page .publications-highlight{background:linear-gradient(transparent 52%,var(--accent) 52%,var(--accent) 92%,transparent 92%);padding:0 .12em}
+.publications-page .publication-tag--selected{background:var(--navy)!important}
+
+/* Footer with social icons */
+.footer__inner{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.footer__icons{display:flex;gap:14px}
+.footer__icons a{color:var(--navy);text-decoration:none!important;display:inline-flex}
+.footer__icons svg{width:18px;height:18px;fill:currentColor}
+
+/* Homepage */
+.home-eyebrow{font-size:.68rem!important;letter-spacing:.16em;text-transform:uppercase;color:#6b737b;font-weight:700;margin:0 0 .55rem!important}
+.home-title{font-size:clamp(2rem,3.6vw,2.7rem);line-height:1.12;letter-spacing:-.035em;margin:0 0 1.1rem;max-width:16ch;color:#111}
+.home .home-lead{color:#2d343c;max-width:62ch;margin:0 0 .9rem}
+.home-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.3rem 0 0}
+.home-chips span{font-size:.72rem;font-weight:600;color:var(--navy);background:#eef1f6;border-radius:6px;padding:.3rem .6rem}
+.home-buttons{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.5rem 0 0}
+.home-btn{font-size:.85rem;font-weight:600;padding:.62rem 1rem;border-radius:9px;text-decoration:none!important}
+.home-btn--primary{background:var(--navy);color:#fff!important}
+.home-btn--primary:hover{background:#2a3d63}
+.home-btn--ghost{border:1.5px solid var(--line);color:#111!important}
+.home-btn--ghost:hover{border-color:#c9ced4}
+.home-section{margin-top:3.2rem}
+.home-section__head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.home-section__head h2{font-size:1.45rem;letter-spacing:-.02em;margin:0;padding:0;border:0;color:#111}
+.home-more{font-size:.8rem;font-weight:600;white-space:nowrap}
+.home-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.home-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.03),0 8px 24px rgba(0,0,0,.04);display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+.home-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(22,36,53,.1)}
+.home-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--soft)}
+.home-card__body{padding:.85rem .95rem 1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.home-card h3{margin:0;font-size:.92rem;line-height:1.3;color:#111}
+.home .home-card p{margin:0;font-size:.78rem;line-height:1.5;color:#5d6670}
+.home-tags{display:flex;gap:.3rem;flex-wrap:wrap}
+.home-tags span{font-size:.62rem;font-weight:600;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:.1rem .4rem;color:#3b434c}
+.home-card__link{margin-top:auto;font-size:.75rem;font-weight:600}
+.home-pubs{display:flex;flex-direction:column;gap:.8rem}
+.home-pub{display:grid;grid-template-columns:110px minmax(0,1fr);gap:1.1rem;padding:.9rem;border:1px solid var(--line);border-radius:14px;align-items:center}
+.home-pub__thumb{background:var(--soft);border-radius:8px;height:78px;display:flex;align-items:center;justify-content:center}
+.home-pub h3{margin:0 0 .25rem;font-size:.9rem;line-height:1.35}
+.home-pub h3 a{color:#111}
+.home .home-pub__meta{font-size:.74rem;color:#5d6670;margin:0 0 .45rem;max-width:none}
+.home-pub__meta strong{color:#111}
+.home-pub__links{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;font-size:.74rem;font-weight:600}
+.home-badge{background:var(--accent);color:var(--navy);font-size:.6rem;font-weight:700;padding:.12rem .4rem;border-radius:4px;letter-spacing:.05em;text-transform:uppercase}
+.home-news{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.home-news li{padding:.15rem 0 .85rem 1.1rem;position:relative;font-size:.88rem;line-height:1.5}
+.home-news li::before{content:"";position:absolute;left:-6px;top:.45rem;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px #fff}
+.home-news time{display:block;font-size:.66rem;font-weight:700;color:#6b737b;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:990px){.home-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:690px){.home-cards{grid-template-columns:1fr}.home-pub{grid-template-columns:1fr}.home-pub__thumb{display:none}.home-card h3{font-size:1rem}.home .home-card p{font-size:.88rem}}
+@media(max-width:767px){.masthead__tagline{display:none}.footer__inner{justify-content:center;text-align:center}}
+@media(prefers-reduced-motion:reduce){.home-card{transition:none}.home-card:hover{transform:none}}
+/* Publications page has inline styles; these win over them. */
+body .publications-page .publications-highlight{background:linear-gradient(transparent 52%,var(--accent) 52%,var(--accent) 92%,transparent 92%)!important}
+body .publications-page .publication-actions a{color:var(--navy)!important}
+body .publications-page .publication-entry__body h3 a:hover{color:var(--navy)!important}
+body .publications-page .publication-tag--selected{background:var(--navy)!important}
