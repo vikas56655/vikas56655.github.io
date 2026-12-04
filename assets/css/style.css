@@ -310,3 +310,7 @@ body .publications-page .publication-tag--selected{background:var(--navy)!import
 .portfolio-card__actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:auto}
 .projects-page .portfolio-card__demo{background:var(--navy);border-color:var(--navy);color:#fff!important}
 .projects-page .portfolio-card__demo:hover{background:#2a3d63;border-color:#2a3d63;text-decoration:none}
+/* Homepage card GitHub button — same pill style as the Projects page */
+.home .home-card__link{align-self:flex-start;display:inline-flex;align-items:center;gap:.45rem;padding:.42rem .8rem;border-radius:999px;border:1px solid #d9e0e5;background:#fff;color:#273541;font-size:.72rem;font-weight:700;line-height:1.35;text-decoration:none;transition:background .18s,border-color .18s,color .18s}
+.home .home-card__link svg{width:15px;height:15px}
+.home .home-card__link:hover,.home .home-card__link:focus-visible{background:#123756;border-color:#123756;color:#fff;text-decoration:none}
