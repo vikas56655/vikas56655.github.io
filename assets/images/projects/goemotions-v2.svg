@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1a1f4b"/><stop offset="1" stop-color="#4a2a63"/></linearGradient><radialGradient id="glow" cx=".78" cy=".3" r=".6"><stop stop-color="#b48cff" stop-opacity=".35"/><stop offset="1" stop-color="#b48cff" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="540" fill="url(#bg)"/><rect width="960" height="540" fill="url(#glow)"/>
+<g stroke="#fff" stroke-opacity=".06"><path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960M120 0v540M240 0v540M360 0v540M480 0v540M600 0v540M720 0v540M840 0v540"/></g>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="72" fill="#e3dcff" font-size="19" letter-spacing="6">NLP / MULTI-LABEL</text>
+<g transform="translate(58 104)"><rect width="360" height="150" rx="22" fill="#0f1433" fill-opacity=".7" stroke="#a79be0" stroke-opacity=".45"/><path d="M40 150 l18 26 l14 -26z" fill="#0f1433" fill-opacity=".7"/>
+<text x="28" y="48" fill="#a99fd6" font-size="15" letter-spacing="2">INPUT TEXT</text>
+<text x="28" y="88" fill="#fff" font-size="23" font-weight="bold">“Thank you so much,</text>
+<text x="28" y="120" fill="#fff" font-size="23" font-weight="bold">I can't believe it worked!”</text></g>
+<g transform="translate(470 104)"><rect width="430" height="300" rx="22" fill="#0f1433" fill-opacity=".55" stroke="#a79be0" stroke-opacity=".35"/>
+<text x="28" y="44" fill="#a99fd6" font-size="15" letter-spacing="2">PREDICTED EMOTIONS</text>
+<g font-size="17" fill="#e8e4ff">
+<text x="28" y="96">gratitude</text><text x="28" y="148">surprise</text><text x="28" y="200">joy</text><text x="28" y="252">admiration</text></g>
+<g><rect x="140" y="80" width="230" height="20" rx="10" fill="#fff" fill-opacity=".08"/><rect x="140" y="80" width="209" height="20" rx="10" fill="#ff9e89"/>
+<rect x="140" y="132" width="230" height="20" rx="10" fill="#fff" fill-opacity=".08"/><rect x="140" y="132" width="147" height="20" rx="10" fill="#80dbd8"/>
+<rect x="140" y="184" width="230" height="20" rx="10" fill="#fff" fill-opacity=".08"/><rect x="140" y="184" width="133" height="20" rx="10" fill="#facf83"/>
+<rect x="140" y="236" width="230" height="20" rx="10" fill="#fff" fill-opacity=".08"/><rect x="140" y="236" width="51" height="20" rx="10" fill="#8f86c2"/></g>
+<g font-size="15" fill="#fff" font-weight="bold"><text x="382" y="96">.91</text><text x="382" y="148">.64</text><text x="382" y="200">.58</text><text x="382" y="252" fill="#a99fd6">.22</text></g>
+<path d="M255 66v206" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="5 6"/><text x="262" y="285" fill="#cfc8f5" font-size="13">threshold 0.5</text></g>
+<g transform="translate(58 300)" font-size="14" font-weight="bold"><rect width="118" height="34" rx="17" fill="#ff9e89" fill-opacity=".18" stroke="#ff9e89"/><text x="59" y="22" text-anchor="middle" fill="#ffc2b5">gratitude</text>
+<rect x="128" width="108" height="34" rx="17" fill="#80dbd8" fill-opacity=".18" stroke="#80dbd8"/><text x="182" y="22" text-anchor="middle" fill="#b5efed">surprise</text>
+<rect x="246" width="70" height="34" rx="17" fill="#facf83" fill-opacity=".18" stroke="#facf83"/><text x="281" y="22" text-anchor="middle" fill="#fde2b1">joy</text></g>
+</g></svg>

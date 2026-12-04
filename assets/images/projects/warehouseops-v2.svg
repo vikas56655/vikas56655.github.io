@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d1622"/><stop offset="1" stop-color="#1d3140"/></linearGradient><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#38d3b4" stop-opacity=".45"/><stop offset="1" stop-color="#38d3b4" stop-opacity="0"/></linearGradient></defs>
+<rect width="960" height="540" fill="url(#bg)"/>
+<g stroke="#fff" stroke-opacity=".05"><path d="M0 90h960M0 180h960M0 270h960M0 360h960M0 450h960M120 0v540M240 0v540M360 0v540M480 0v540M600 0v540M720 0v540M840 0v540"/></g>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="58" y="72" fill="#cfe3ee" font-size="19" letter-spacing="6">OPERATIONS / CONTROL TOWER</text>
+<g transform="translate(58 98)">
+<rect width="844" height="330" rx="20" fill="#0a121c" fill-opacity=".8" stroke="#4d6a7d" stroke-opacity=".6"/>
+<circle cx="26" cy="24" r="6" fill="#ff6b6b"/><circle cx="46" cy="24" r="6" fill="#ffc857"/><circle cx="66" cy="24" r="6" fill="#38d3b4"/>
+<g transform="translate(24 50)">
+<rect width="186" height="84" rx="12" fill="#14212e"/><text x="16" y="28" fill="#8fa9b8" font-size="13" letter-spacing="1.5">ORDERS / HOUR</text><text x="16" y="66" fill="#fff" font-size="30" font-weight="bold">1,284</text><text x="120" y="66" fill="#38d3b4" font-size="15" font-weight="bold">▲ 6%</text>
+<rect y="98" width="186" height="84" rx="12" fill="#14212e"/><text x="16" y="126" fill="#8fa9b8" font-size="13" letter-spacing="1.5">ON-TIME SHIP</text><text x="16" y="164" fill="#fff" font-size="30" font-weight="bold">97.2%</text>
+<rect y="196" width="186" height="84" rx="12" fill="#14212e"/><text x="16" y="224" fill="#8fa9b8" font-size="13" letter-spacing="1.5">DOCK UTILISATION</text><text x="16" y="262" fill="#ffc857" font-size="30" font-weight="bold">81%</text></g>
+<g transform="translate(232 50)"><rect width="370" height="280" rx="12" fill="#14212e"/><text x="18" y="30" fill="#8fa9b8" font-size="13" letter-spacing="1.5">THROUGHPUT · FORECAST</text>
+<path d="M18 230 L340 230" stroke="#2c4150"/><path d="M18 180 L340 180 M18 130 L340 130 M18 80 L340 80" stroke="#2c4150" stroke-dasharray="3 6"/>
+<path d="M18 200 L58 186 L98 192 L138 160 L178 168 L218 128 L238 120 L238 230 L18 230Z" fill="url(#area)"/>
+<path d="M18 200 L58 186 L98 192 L138 160 L178 168 L218 128 L238 120" fill="none" stroke="#38d3b4" stroke-width="4" stroke-linejoin="round"/>
+<path d="M238 120 L278 104 L318 112 L340 92" fill="none" stroke="#ffc857" stroke-width="4" stroke-dasharray="8 7"/>
+<path d="M238 100 L278 84 L318 90 L340 70 L340 114 L318 134 L278 124 L238 140Z" fill="#ffc857" fill-opacity=".12"/>
+<circle cx="238" cy="120" r="6" fill="#fff"/><path d="M238 50v180" stroke="#fff" stroke-opacity=".25" stroke-dasharray="4 5"/><text x="246" y="62" fill="#cfe3ee" font-size="12">now</text></g>
+<g transform="translate(624 50)"><rect width="196" height="280" rx="12" fill="#14212e"/><text x="16" y="30" fill="#8fa9b8" font-size="13" letter-spacing="1.5">ZONE LOAD</text>
+<g transform="translate(16 46)">
+<rect x="0" y="0" width="36" height="30" rx="5" fill="#38d3b4" fill-opacity=".35"/><rect x="42" y="0" width="36" height="30" rx="5" fill="#38d3b4" fill-opacity=".6"/><rect x="84" y="0" width="36" height="30" rx="5" fill="#ffc857" fill-opacity=".7"/><rect x="126" y="0" width="36" height="30" rx="5" fill="#38d3b4" fill-opacity=".4"/>
+<rect x="0" y="36" width="36" height="30" rx="5" fill="#38d3b4" fill-opacity=".5"/><rect x="42" y="36" width="36" height="30" rx="5" fill="#ff6b6b" fill-opacity=".85"/><rect x="84" y="36" width="36" height="30" rx="5" fill="#ffc857" fill-opacity=".55"/><rect x="126" y="36" width="36" height="30" rx="5" fill="#38d3b4" fill-opacity=".3"/>
+<rect x="0" y="72" width="36" height="30" rx="5" fill="#38d3b4" fill-opacity=".25"/><rect x="42" y="72" width="36" height="30" rx="5" fill="#ffc857" fill-opacity=".6"/><rect x="84" y="72" width="36" height="30" rx="5" fill="#38d3b4" fill-opacity=".55"/><rect x="126" y="72" width="36" height="30" rx="5" fill="#38d3b4" fill-opacity=".45"/></g>
+<rect x="16" y="166" width="164" height="40" rx="10" fill="#ff6b6b" fill-opacity=".15" stroke="#ff6b6b" stroke-opacity=".7"/><text x="30" y="191" fill="#ffb3b3" font-size="14" font-weight="bold">⚠ Dock 3 · delay risk</text></g>
+</g></g></svg>
