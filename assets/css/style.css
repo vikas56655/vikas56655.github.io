@@ -314,3 +314,4 @@ body .publications-page .publication-tag--selected{background:var(--navy)!import
 .home .home-card__link{align-self:flex-start;display:inline-flex;align-items:center;gap:.45rem;padding:.42rem .8rem;border-radius:999px;border:1px solid #d9e0e5;background:#fff;color:#273541;font-size:.72rem;font-weight:700;line-height:1.35;text-decoration:none;transition:background .18s,border-color .18s,color .18s}
 .home .home-card__link svg{width:15px;height:15px}
 .home .home-card__link:hover,.home .home-card__link:focus-visible{background:#123756;border-color:#123756;color:#fff;text-decoration:none}
+.portfolio-card__private{display:inline-block;margin-top:.5rem;font-size:.8rem;color:#6b7280}
